@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Your Tuition Name</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+/* ── VARIABLES ── */
+:root {
+  --accent: #2563EB;
+  --accent-dark: #1d4ed8;
+  --accent-glow: rgba(37,99,235,0.18);
+  --dark: #0f0f13;
+  --dark2: #18181f;
+  --dark3: #23232d;
+  --gray: #6b7280;
+  --gray2: #9ca3af;
+  --light: #F4F5F7;
+  --light2: #e8eaed;
+  --white: #ffffff;
+  --card-bg: #ffffff;
+  --nav-bg: rgba(255,255,255,0.95);
+  --body-bg: #F4F5F7;
+  --text: #0f0f13;
+  --text2: #4b5563;
+  --border: rgba(0,0,0,0.07);
+  --shadow: 0 4px 24px rgba(0,0,0,0.07);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.12);
+}
+
+[data-theme="dark"] {
+  --card-bg: #1e1e28;
+  --nav-bg: rgba(15,15,19,0.97);
+  --body-bg: #0f0f13;
+  --text: #f0f0f5;
+  --text2: #9ca3af;
+  --border: rgba(255,255,255,0.07);
+  --shadow: 0 4px 24px rgba(0,0,0,0.35);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.45);
+  --light: #1a1a24;
+  --light2: #23232d;
+  --accent-glow: rgba(37,99,235,0.25);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--body-bg);
+  color: var(--text);
+  overflow-x: hidden;
+  transition: background 0.4s, color 0.4s;
+}
+
+/* ── LOADER ── */
+#loader {
+  position: fixed; inset: 0; z-index: 9999;
+  background: #0f0f13;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 16px;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+#loader.hidden { opacity: 0; visibility: hidden; }
+
+.loader-title {
+  font-size: 28px; font-weight: 800;
+  color: #ffffff; letter-spacing: -0.5px;
+  animation: fadeSlideUp 0.7s ease forwards;
+}
+
+.loader-title span { color: #2563EB; }
+
+.loader-city {
+  font-size: 13px; font-weight: 500;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 3px; text-transform: uppercase;
+  animation: fadeSlideUp 0.7s ease 0.15s both;
+}
+
+.loader-bar {
+  width: 180px; height: 3px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px; overflow: hidden;
+  margin-top: 8px;
+  animation: fadeSlideUp 0.7s ease 0.25s both;
+}
+
+.loader-bar-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, #2563EB, #60a5fa);
+  border-radius: 10px;
+  animation: loadFill 1.8s ease forwards 0.3s;
+}
+
+@keyframes loadFill { from{width:0%} to{width:100%} }
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 1000;
+  background: var(--nav-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 68px;
+  transition: background 0.4s, border-color 0.4s;
+}
+
+.nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+
+.logo-icon {
+  width: 42px; height: 42px; border-radius: 12px;
+  background: linear-gradient(135deg, #2563EB, #1d4ed8);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 900; color: white;
+  box-shadow: 0 4px 14px rgba(37,99,235,0.35);
+  flex-shrink: 0;
+}
+
+.logo-text .name { font-size: 15px; font-weight: 800; color: var(--text); transition: color 0.4s; }
+.logo-text .sub { font-size: 10px; color: var(--gray); font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+
+.nav-links { display: flex; gap: 6px; list-style: none; align-items: center; }
+
+.nav-links a {
+  text-decoration: none; color: var(--text2);
+  font-weight: 600; font-size: 14px;
+  padding: 7px 14px; border-radius: 8px;
+  transition: color 0.2s, background 0.2s;
+}
+
+.nav-links a:hover { color: var(--accent); background: var(--accent-glow); }
+
+.nav-links .nav-cta {
+  background: var(--accent); color: white !important;
+  padding: 8px 20px; border-radius: 24px;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(37,99,235,0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.nav-links .nav-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(37,99,235,0.4);
+  background: var(--accent-dark) !important;
+}
+
+/* Hamburger */
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; }
+.hamburger span { width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: 0.3s; display: block; }
+
+.mobile-menu {
+  display: none;
+  position: fixed; top: 68px; left: 0; right: 0;
+  background: var(--nav-bg);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 5% 20px;
+  z-index: 999;
+  flex-direction: column; gap: 4px;
+  transition: background 0.4s;
+}
+
+.mobile-menu.open { display: flex; }
+
+.mobile-menu a {
+  text-decoration: none; color: var(--text2);
+  font-weight: 600; font-size: 15px;
+  padding: 11px 14px; border-radius: 10px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.mobile-menu a:hover { background: var(--accent-glow); color: var(--accent); }
+
+.mobile-menu .mob-cta {
+  background: var(--accent); color: white !important;
+  text-align: center; border-radius: 24px;
+  margin-top: 6px;
+  box-shadow: 0 4px 14px rgba(37,99,235,0.3);
+}
+
+.dark-toggle-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 11px 14px; border-radius: 10px;
+  border-top: 1px solid var(--border);
+  margin-top: 8px;
+}
+
+.dark-toggle-label { font-size: 14px; font-weight: 600; color: var(--text2); }
+
+.toggle-switch {
+  width: 44px; height: 24px;
+  background: var(--light2);
+  border-radius: 24px; cursor: pointer;
+  position: relative; transition: background 0.3s;
+  border: none; outline: none;
+}
+
+.toggle-switch.on { background: var(--accent); }
+
+.toggle-knob {
+  position: absolute; top: 3px; left: 3px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: white;
+  transition: transform 0.3s;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.toggle-switch.on .toggle-knob { transform: translateX(20px); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  padding-top: 68px;
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #080810 0%, #0f1628 50%, #0a0a14 100%);
+}
+
+.hero-bg-shapes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+
+.hbs { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.35; }
+.hbs-1 { width: 500px; height: 500px; background: #2563EB; top: -120px; right: -60px; animation: driftA 12s ease-in-out infinite; }
+.hbs-2 { width: 300px; height: 300px; background: #1d4ed8; bottom: -80px; left: -40px; animation: driftB 9s ease-in-out infinite; }
+.hbs-3 { width: 200px; height: 200px; background: #60a5fa; top: 40%; right: 25%; animation: driftA 15s ease-in-out infinite reverse; }
+
+@keyframes driftA { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-30px,30px)} }
+@keyframes driftB { 0%,100%{transform:translate(0,0)} 50%{transform:translate(20px,-20px)} }
+
+.hero-content {
+  width: 90%; max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 64px; align-items: center;
+  position: relative; z-index: 2;
+  padding: 80px 0;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(37,99,235,0.15);
+  border: 1px solid rgba(37,99,235,0.3);
+  backdrop-filter: blur(10px);
+  padding: 6px 16px; border-radius: 20px; margin-bottom: 22px;
+}
+
+.badge-dot { width: 7px; height: 7px; background: #60a5fa; border-radius: 50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+
+.badge-text { font-size: 11px; font-weight: 700; color: #93c5fd; letter-spacing: 1.5px; text-transform: uppercase; }
+
+.hero h1 { font-size: 50px; font-weight: 900; color: white; line-height: 1.08; margin-bottom: 14px; letter-spacing: -1px; }
+.hero h1 .accent { color: #60a5fa; }
+
+.hero-subtitle { font-size: 17px; color: rgba(255,255,255,0.6); margin-bottom: 36px; line-height: 1.7; font-weight: 400; }
+
+.hero-stats { display: flex; gap: 36px; margin-bottom: 40px; }
+.stat-num { font-size: 30px; font-weight: 900; color: #60a5fa; line-height: 1; }
+.stat-label { font-size: 11px; color: rgba(255,255,255,0.5); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
+
+.hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.btn-primary {
+  background: var(--accent); color: white;
+  padding: 14px 32px; border-radius: 30px;
+  font-weight: 700; font-size: 15px;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  box-shadow: 0 6px 24px rgba(37,99,235,0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(37,99,235,0.5); }
+
+.btn-outline {
+  background: transparent; color: white;
+  border: 2px solid rgba(255,255,255,0.25);
+  padding: 14px 32px; border-radius: 30px;
+  font-weight: 600; font-size: 15px;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+.btn-outline:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.06); transform: translateY(-3px); }
+
+.hero-visual { display: flex; flex-direction: column; gap: 16px; }
+
+.hero-img-card {
+  border-radius: 20px; overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+  position: relative; height: 300px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.hero-img-card img { width: 100%; height: 100%; object-fit: cover; }
+
+.hero-img-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.75));
+  padding: 24px;
+}
+
+.hero-img-overlay p { color: white; font-weight: 700; font-size: 13px; }
+
+.mini-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.mini-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px; padding: 16px;
+  backdrop-filter: blur(10px);
+  display: flex; align-items: center; gap: 12px;
+}
+
+.mc-icon { font-size: 22px; }
+.mc-label { font-size: 12px; color: rgba(255,255,255,0.5); font-weight: 500; }
+.mc-val { font-size: 14px; font-weight: 700; color: white; }
+
+/* ── SECTION BASE ── */
+.section { padding: 90px 5%; }
+
+.section-tag {
+  display: inline-block;
+  padding: 4px 14px; border-radius: 20px;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.tag-blue { background: rgba(37,99,235,0.12); color: #2563EB; border: 1px solid rgba(37,99,235,0.2); }
+.tag-gray { background: rgba(107,114,128,0.12); color: #6b7280; border: 1px solid rgba(107,114,128,0.2); }
+.tag-dark { background: rgba(15,15,19,0.08); color: #374151; border: 1px solid rgba(15,15,19,0.1); }
+
+[data-theme="dark"] .tag-dark { background: rgba(255,255,255,0.08); color: #d1d5db; border-color: rgba(255,255,255,0.1); }
+
+.section-title { font-size: 36px; font-weight: 800; color: var(--text); line-height: 1.15; margin-bottom: 12px; letter-spacing: -0.5px; transition: color 0.4s; }
+.section-desc { font-size: 16px; color: var(--text2); line-height: 1.7; max-width: 560px; transition: color 0.4s; }
+.section-header { margin-bottom: 52px; }
+.section-header.center { text-align: center; }
+.section-header.center .section-desc { margin: 0 auto; }
+
+/* ── FADE ANIMATIONS ── */
+.fade-up {
+  opacity: 0; transform: translateY(32px);
+  transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1);
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+.fade-left {
+  opacity: 0; transform: translateX(-32px);
+  transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1);
+}
+.fade-left.visible { opacity: 1; transform: translateX(0); }
+
+.fade-right {
+  opacity: 0; transform: translateX(32px);
+  transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1);
+}
+.fade-right.visible { opacity: 1; transform: translateX(0); }
+
+/* ── SUBJECTS ── */
+.subjects-section { background: var(--body-bg); }
+
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.subject-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 18px; padding: 28px 24px;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s, box-shadow 0.3s, background 0.4s, border-color 0.4s;
+  cursor: default;
+}
+
+.subject-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+
+.sub-icon { font-size: 32px; margin-bottom: 14px; }
+.sub-name { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 6px; transition: color 0.4s; }
+.sub-classes { font-size: 12px; color: var(--text2); font-weight: 500; transition: color 0.4s; }
+.sub-tag {
+  display: inline-block; margin-top: 12px;
+  font-size: 11px; font-weight: 700;
+  background: var(--accent-glow); color: var(--accent);
+  padding: 3px 10px; border-radius: 20px;
+}
+
+/* ── BATCHES ── */
+.batches-section { background: var(--light); transition: background 0.4s; }
+
+.batches-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.batch-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 18px; padding: 28px;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s, box-shadow 0.3s, background 0.4s, border-color 0.4s;
+}
+
+.batch-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+
+.batch-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.batch-name { font-size: 17px; font-weight: 800; color: var(--text); transition: color 0.4s; }
+.batch-seats {
+  font-size: 11px; font-weight: 700;
+  background: rgba(37,99,235,0.1); color: var(--accent);
+  padding: 4px 10px; border-radius: 20px;
+}
+
+.batch-info { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+.batch-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text2); font-weight: 500; transition: color 0.4s; }
+.batch-row span:first-child { width: 18px; }
+
+.batch-fee { font-size: 22px; font-weight: 900; color: var(--accent); }
+.batch-fee small { font-size: 12px; color: var(--text2); font-weight: 500; }
+
+/* ── WHY US ── */
+.why-section { background: var(--body-bg); }
+
+.why-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.why-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 18px; padding: 30px 24px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s, background 0.4s, border-color 0.4s;
+}
+
+.why-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.why-icon { font-size: 36px; margin-bottom: 14px; }
+.why-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 8px; transition: color 0.4s; }
+.why-desc { font-size: 13px; color: var(--text2); line-height: 1.6; transition: color 0.4s; }
+
+/* ── RESULTS ── */
+.results-section {
+  background: linear-gradient(135deg, #0a0e1a 0%, #0d1529 100%);
+  position: relative; overflow: hidden;
+}
+
+.results-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, rgba(37,99,235,0.15) 0%, transparent 70%);
+}
+
+.results-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px; position: relative; z-index: 1;
+}
+
+.result-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 18px; padding: 32px 24px;
+  text-align: center;
+  transition: transform 0.3s, background 0.3s;
+}
+
+.result-card:hover { transform: translateY(-5px); background: rgba(255,255,255,0.08); }
+.result-pct { font-size: 42px; font-weight: 900; color: #60a5fa; line-height: 1; }
+.result-name { font-size: 15px; font-weight: 700; color: white; margin: 8px 0 4px; }
+.result-sub { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+/* ── TESTIMONIALS ── */
+.testimonials-section { background: var(--light); transition: background 0.4s; }
+
+.testi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.testi-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 18px; padding: 28px;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s, box-shadow 0.3s, background 0.4s, border-color 0.4s;
+}
+
+.testi-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+.quote-mark { font-size: 36px; color: var(--accent); line-height: 1; margin-bottom: 12px; font-family: Georgia, serif; }
+.testi-text { font-size: 14px; color: var(--text2); line-height: 1.75; margin-bottom: 20px; transition: color 0.4s; }
+.testi-stars { color: #f59e0b; font-size: 13px; margin-bottom: 16px; }
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.author-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--accent); color: white;
+  font-weight: 700; font-size: 15px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.author-name { font-size: 14px; font-weight: 700; color: var(--text); transition: color 0.4s; }
+.author-role { font-size: 12px; color: var(--text2); transition: color 0.4s; }
+
+/* ── CONTACT ── */
+.contact-section { background: var(--body-bg); }
+
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 64px; align-items: start;
+}
+
+.contact-cards { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+
+.contact-card {
+  display: flex; align-items: center; gap: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 18px 22px;
+  box-shadow: var(--shadow);
+  transition: background 0.4s, border-color 0.4s, transform 0.2s;
+}
+.contact-card:hover { transform: translateX(4px); }
+
+.cc-icon {
+  width: 42px; height: 42px; border-radius: 12px;
+  background: var(--accent-glow); color: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+
+.cc-label { font-size: 11px; color: var(--text2); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.cc-value { font-size: 14px; font-weight: 700; color: var(--text); transition: color 0.4s; }
+.cc-value a { color: inherit; text-decoration: none; }
+.cc-value a:hover { color: var(--accent); }
+
+.contact-map {
+  border-radius: 20px; overflow: hidden;
+  height: 260px; border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+}
+
+.contact-map iframe { width: 100%; height: 100%; border: none; }
+
+.enroll-box {
+  background: linear-gradient(135deg, #2563EB, #1d4ed8);
+  border-radius: 18px; padding: 28px;
+  text-align: center; margin-top: 16px;
+  box-shadow: 0 8px 32px rgba(37,99,235,0.3);
+}
+
+.enroll-box p { color: rgba(255,255,255,0.8); font-size: 14px; font-weight: 500; margin-bottom: 16px; }
+
+.btn-white {
+  background: white; color: var(--accent);
+  padding: 12px 28px; border-radius: 28px;
+  font-weight: 700; font-size: 14px;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+
+/* ── FOOTER ── */
+footer {
+  background: #080810;
+  padding: 60px 5% 30px;
+}
+
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px; margin-bottom: 48px;
+}
+
+.footer-brand p {
+  font-size: 13px; color: rgba(255,255,255,0.4);
+  line-height: 1.7; margin-top: 16px;
+}
+
+.footer-col h4 { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul li a { font-size: 14px; color: rgba(255,255,255,0.4); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+.footer-col ul li a:hover { color: rgba(255,255,255,0.85); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding-top: 28px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+
+.footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.25); }
+
+/* ── GALLERY ── */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  gap: 14px;
+}
+
+.gallery-big {
+  grid-column: 1 / 2;
+  grid-row: 1 / 3;
+}
+
+.gallery-item {
+  border-radius: 16px; overflow: hidden;
+  position: relative; cursor: pointer;
+  height: 200px;
+}
+
+.gallery-big { height: 100%; min-height: 414px; }
+
+.gallery-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.22,1,0.36,1);
+  display: block;
+}
+
+.gallery-item:hover img { transform: scale(1.06); }
+
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(transparent 40%, rgba(0,0,0,0.65));
+  display: flex; align-items: flex-end; padding: 16px;
+  opacity: 0; transition: opacity 0.3s;
+}
+
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+
+.gallery-overlay span {
+  color: white; font-size: 13px; font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .hero-content { grid-template-columns: 1fr; gap: 40px; padding: 60px 0; }
+  .hero h1 { font-size: 36px; }
+  .hero-visual { display: none; }
+  .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+
+@media (max-width: 768px) {
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-big { grid-column: 1 / 3; grid-row: auto; min-height: 220px; }
+  .gallery-item { height: 160px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .section-title { font-size: 28px; }
+  .section { padding: 60px 5%; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── LOADER ── -->
+<div id="loader">
+  <div class="loader-title">Your <span>Tuition</span> Name</div>
+  <div class="loader-city">Mumbai</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">T</div>
+    <div class="logo-text">
+      <div class="name">Your Tuition Name</div>
+      <div class="sub">Mumbai · Est. 2020</div>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#subjects">Subjects</a></li>
+    <li><a href="#batches">Batches</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Enroll Now →</a></li>
+  </ul>
+
+  <div class="hamburger" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ── MOBILE MENU ── -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#subjects" onclick="closeMobile()">📚 Subjects</a>
+  <a href="#batches" onclick="closeMobile()">🗓 Batches</a>
+  <a href="#results" onclick="closeMobile()">🏆 Results</a>
+  <a href="#gallery" onclick="closeMobile()">🖼 Gallery</a>
+  <a href="#contact" onclick="closeMobile()">📍 Contact</a>
+  <a href="#contact" class="mob-cta" onclick="closeMobile()">Enroll Now →</a>
+  <div class="dark-toggle-row">
+    <span class="dark-toggle-label">🌙 Dark Mode</span>
+    <button class="toggle-switch" id="darkToggle" onclick="toggleDark()">
+      <div class="toggle-knob"></div>
+    </button>
+  </div>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-bg-shapes">
+    <div class="hbs hbs-1"></div>
+    <div class="hbs hbs-2"></div>
+    <div class="hbs hbs-3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <div class="badge-dot"></div>
+        <span class="badge-text">Now Enrolling — 2025 Batch</span>
+      </div>
+      <h1>Where Students <span class="accent">Actually</span> Learn.</h1>
+      <p class="hero-subtitle">Personal attention, structured batches, and a teaching style built for results — not just attendance.</p>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Students</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">95%</div>
+          <div class="stat-label">Pass Rate</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">8+</div>
+          <div class="stat-label">Years</div>
+        </div>
+      </div>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-primary">Enroll Now →</a>
+        <a href="#subjects" class="btn-outline">View Subjects</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img-card">
+        <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=700&auto=format&fit=crop" alt="Students studying"/>
+        <div class="hero-img-overlay">
+          <p>📍 Mumbai · Classes 5th to 12th</p>
+        </div>
+      </div>
+      <div class="mini-cards">
+        <div class="mini-card">
+          <span class="mc-icon">📖</span>
+          <div>
+            <div class="mc-label">Subjects</div>
+            <div class="mc-val">All Streams</div>
+          </div>
+        </div>
+        <div class="mini-card">
+          <span class="mc-icon">🕐</span>
+          <div>
+            <div class="mc-label">Batch Size</div>
+            <div class="mc-val">Max 15</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SUBJECTS ── -->
+<section class="section subjects-section" id="subjects">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-header center fade-up">
+      <div class="section-tag tag-blue">What We Teach</div>
+      <h2 class="section-title">Subjects We Cover</h2>
+      <p class="section-desc">From foundation to board level — every subject, every standard.</p>
+    </div>
+    <div class="subjects-grid">
+      <div class="subject-card fade-up">
+        <div class="sub-icon">➕</div>
+        <div class="sub-name">Mathematics</div>
+        <div class="sub-classes">Class 5 to 12 · All Boards</div>
+        <div class="sub-tag">Core Subject</div>
+      </div>
+      <div class="subject-card fade-up">
+        <div class="sub-icon">🔬</div>
+        <div class="sub-name">Science</div>
+        <div class="sub-classes">Class 6 to 10 · SSC / CBSE</div>
+        <div class="sub-tag">Core Subject</div>
+      </div>
+      <div class="subject-card fade-up">
+        <div class="sub-icon">⚡</div>
+        <div class="sub-name">Physics</div>
+        <div class="sub-classes">Class 11 & 12 · Science Stream</div>
+        <div class="sub-tag">Jr. College</div>
+      </div>
+      <div class="subject-card fade-up">
+        <div class="sub-icon">🧪</div>
+        <div class="sub-name">Chemistry</div>
+        <div class="sub-classes">Class 11 & 12 · Science Stream</div>
+        <div class="sub-tag">Jr. College</div>
+      </div>
+      <div class="subject-card fade-up">
+        <div class="sub-icon">🧬</div>
+        <div class="sub-name">Biology</div>
+        <div class="sub-classes">Class 11 & 12 · Science Stream</div>
+        <div class="sub-tag">Jr. College</div>
+      </div>
+      <div class="subject-card fade-up">
+        <div class="sub-icon">📊</div>
+        <div class="sub-name">Accounts & Economics</div>
+        <div class="sub-classes">Class 11 & 12 · Commerce</div>
+        <div class="sub-tag">Commerce</div>
+      </div>
+      <div class="subject-card fade-up">
+        <div class="sub-icon">📝</div>
+        <div class="sub-name">English & Grammar</div>
+        <div class="sub-classes">Class 5 to 12 · All Boards</div>
+        <div class="sub-tag">Language</div>
+      </div>
+      <div class="subject-card fade-up">
+        <div class="sub-icon">🌏</div>
+        <div class="sub-name">Social Science / History</div>
+        <div class="sub-classes">Class 6 to 10</div>
+        <div class="sub-tag">Core Subject</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BATCHES ── -->
+<section class="section batches-section" id="batches">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-header fade-up">
+      <div class="section-tag tag-gray">Batch Structure</div>
+      <h2 class="section-title">Choose Your Batch</h2>
+      <p class="section-desc">Small groups. Focused learning. Real results.</p>
+    </div>
+    <div class="batches-grid">
+      <div class="batch-card fade-up">
+        <div class="batch-header">
+          <div class="batch-name">Primary Foundation</div>
+          <div class="batch-seats">12 Seats</div>
+        </div>
+        <div class="batch-info">
+          <div class="batch-row"><span>📚</span> Class 5 – 7</div>
+          <div class="batch-row"><span>🕗</span> Mon · Wed · Fri — 4:00 PM</div>
+          <div class="batch-row"><span>⏱</span> 1.5 hrs/session</div>
+          <div class="batch-row"><span>📍</span> [Your Address]</div>
+        </div>
+        <div class="batch-fee">₹800 <small>/month</small></div>
+      </div>
+      <div class="batch-card fade-up">
+        <div class="batch-header">
+          <div class="batch-name">SSC Batch</div>
+          <div class="batch-seats">15 Seats</div>
+        </div>
+        <div class="batch-info">
+          <div class="batch-row"><span>📚</span> Class 8 – 10</div>
+          <div class="batch-row"><span>🕗</span> Daily — 5:00 PM</div>
+          <div class="batch-row"><span>⏱</span> 2 hrs/session</div>
+          <div class="batch-row"><span>📍</span> [Your Address]</div>
+        </div>
+        <div class="batch-fee">₹1,200 <small>/month</small></div>
+      </div>
+      <div class="batch-card fade-up">
+        <div class="batch-header">
+          <div class="batch-name">11th – 12th Science</div>
+          <div class="batch-seats">10 Seats</div>
+        </div>
+        <div class="batch-info">
+          <div class="batch-row"><span>📚</span> PCM / PCB</div>
+          <div class="batch-row"><span>🕗</span> Daily — 7:00 PM</div>
+          <div class="batch-row"><span>⏱</span> 2 hrs/session</div>
+          <div class="batch-row"><span>📍</span> [Your Address]</div>
+        </div>
+        <div class="batch-fee">₹1,800 <small>/month</small></div>
+      </div>
+      <div class="batch-card fade-up">
+        <div class="batch-header">
+          <div class="batch-name">11th – 12th Commerce</div>
+          <div class="batch-seats">10 Seats</div>
+        </div>
+        <div class="batch-info">
+          <div class="batch-row"><span>📚</span> Accounts · Eco · Maths</div>
+          <div class="batch-row"><span>🕗</span> Tue · Thu · Sat — 6:00 PM</div>
+          <div class="batch-row"><span>⏱</span> 2 hrs/session</div>
+          <div class="batch-row"><span>📍</span> [Your Address]</div>
+        </div>
+        <div class="batch-fee">₹1,500 <small>/month</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY US ── -->
+<section class="section why-section">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-header center fade-up">
+      <div class="section-tag tag-blue">Why Choose Us</div>
+      <h2 class="section-title">Built Different.</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fade-up">
+        <div class="why-icon">👨‍🏫</div>
+        <div class="why-title">Personal Attention</div>
+        <div class="why-desc">Max 15 students per batch. Every student is known by name, not roll number.</div>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">📋</div>
+        <div class="why-title">Weekly Tests</div>
+        <div class="why-desc">Regular assessments so parents always know where their child stands.</div>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">🔁</div>
+        <div class="why-title">Doubt Sessions</div>
+        <div class="why-desc">Dedicated slots to clear backlogs without rushing through syllabus.</div>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">📱</div>
+        <div class="why-title">Parent Updates</div>
+        <div class="why-desc">Regular WhatsApp updates on progress, tests, and attendance.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── RESULTS ── -->
+<section class="section results-section" id="results">
+  <div style="max-width:1100px;margin:0 auto;position:relative;z-index:1;">
+    <div class="section-header center fade-up">
+      <div class="section-tag" style="background:rgba(96,165,250,0.15);color:#60a5fa;border:1px solid rgba(96,165,250,0.25);">Our Results</div>
+      <h2 class="section-title" style="color:white;">Students Who Made It.</h2>
+      <p class="section-desc" style="color:rgba(255,255,255,0.5);margin:0 auto;">Board results that speak louder than any advertisement.</p>
+    </div>
+    <div class="results-grid">
+      <div class="result-card fade-up">
+        <div class="result-pct">94%</div>
+        <div class="result-name">[Student Name]</div>
+        <div class="result-sub">SSC · Mathematics</div>
+      </div>
+      <div class="result-card fade-up">
+        <div class="result-pct">91%</div>
+        <div class="result-name">[Student Name]</div>
+        <div class="result-sub">HSC · Physics</div>
+      </div>
+      <div class="result-card fade-up">
+        <div class="result-pct">89%</div>
+        <div class="result-name">[Student Name]</div>
+        <div class="result-sub">SSC · Science</div>
+      </div>
+      <div class="result-card fade-up">
+        <div class="result-pct">96%</div>
+        <div class="result-name">[Student Name]</div>
+        <div class="result-sub">HSC · Chemistry</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="section testimonials-section">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-header center fade-up">
+      <div class="section-tag tag-gray">Testimonials</div>
+      <h2 class="section-title">What Parents Say.</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card fade-up">
+        <div class="quote-mark">❝</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">My son struggled with Maths for years. Within 3 months here, his confidence completely changed. Got 85 in boards. Couldn't have asked for more.</p>
+        <div class="testi-author">
+          <div class="author-avatar" style="background:#2563EB;">R</div>
+          <div>
+            <div class="author-name">Ramesh Patil</div>
+            <div class="author-role">Parent · Class 10 Student</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="quote-mark">❝</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">The weekly reports on WhatsApp are a blessing. I always know how my daughter is performing. Very transparent and trustworthy teachers.</p>
+        <div class="testi-author">
+          <div class="author-avatar" style="background:#374151;">S</div>
+          <div>
+            <div class="author-name">Sunita Mehta</div>
+            <div class="author-role">Parent · Class 12 Student</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="quote-mark">❝</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Small batch size made all the difference. Sir knew exactly where I was stuck in Physics. Cracked 91% in HSC. Forever grateful.</p>
+        <div class="testi-author">
+          <div class="author-avatar" style="background:#1d4ed8;">A</div>
+          <div>
+            <div class="author-name">Ankit Sharma</div>
+            <div class="author-role">Student · Class 12 Science</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section class="section" style="background:var(--light);transition:background 0.4s;" id="gallery">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-header center fade-up">
+      <div class="section-tag tag-blue">Gallery</div>
+      <h2 class="section-title">Life at Our Classes.</h2>
+      <p class="section-desc">Real moments. Real students. Real environment.</p>
+    </div>
+    <div class="gallery-grid fade-up">
+      <div class="gallery-item gallery-big">
+        <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=800&auto=format&fit=crop" alt="Classroom"/>
+        <div class="gallery-overlay"><span>Classroom Sessions</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500&auto=format&fit=crop" alt="Students studying"/>
+        <div class="gallery-overlay"><span>Group Study</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=500&auto=format&fit=crop" alt="Learning"/>
+        <div class="gallery-overlay"><span>Board Practice</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=500&auto=format&fit=crop" alt="Books"/>
+        <div class="gallery-overlay"><span>Study Resources</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=500&auto=format&fit=crop" alt="Writing"/>
+        <div class="gallery-overlay"><span>Test Sessions</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="section contact-section" id="contact">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="contact-grid">
+      <div class="fade-left">
+        <div class="section-tag tag-blue">Contact</div>
+        <h2 class="section-title">Let's Talk About Your Child's Future.</h2>
+        <p class="section-desc">Seats are limited. Reach out and we'll guide you through the process.</p>
+        <div class="contact-cards">
+          <div class="contact-card">
+            <div class="cc-icon">📞</div>
+            <div>
+              <div class="cc-label">Phone</div>
+              <div class="cc-value"><a href="tel:9999999999">+91 99999 99999</a></div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="cc-icon">📍</div>
+            <div>
+              <div class="cc-label">Location</div>
+              <div class="cc-value">[Your Address], Mumbai</div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="cc-icon">🕐</div>
+            <div>
+              <div class="cc-label">Timings</div>
+              <div class="cc-value">Mon – Sat &nbsp;|&nbsp; 4:00 PM – 9:00 PM</div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="cc-icon">💬</div>
+            <div>
+              <div class="cc-label">WhatsApp</div>
+              <div class="cc-value"><a href="https://wa.me/919999999999">Message Us on WhatsApp</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fade-right">
+        <div class="contact-map">
+          <iframe src="https://maps.google.com/maps?q=Mumbai,Maharashtra&output=embed" title="Location" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="enroll-box">
+          <p>Ready to enroll? Limited seats available.</p>
+          <a href="tel:9999999999" class="btn-white">📞 Call to Enroll Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <div class="logo-icon">T</div>
+          <div class="logo-text">
+            <div class="name" style="color:white;">Your Tuition Name</div>
+            <div class="sub">Mumbai · Est. 2020</div>
+          </div>
+        </div>
+        <p>Small batches. Real attention. Board results that matter. Located in the heart of Mumbai.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#subjects">Subjects</a></li>
+          <li><a href="#batches">Batches</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Classes</h4>
+        <ul>
+          <li><a href="#">Class 5 – 7</a></li>
+          <li><a href="#">SSC (8 – 10)</a></li>
+          <li><a href="#">HSC Science</a></li>
+          <li><a href="#">HSC Commerce</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:9999999999">+91 99999 99999</a></li>
+          <li><a href="#">[Your Address]</a></li>
+          <li><a href="#">Mumbai, Maharashtra</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Your Tuition Name. All rights reserved.</p>
+      <p style="color:rgba(255,255,255,0.18);">Designed with precision.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── LOADER ──
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hidden');
+    }, 2000);
+  });
+
+  // ── DARK MODE ──
+  const html = document.documentElement;
+  const toggle = document.getElementById('darkToggle');
+
+  function toggleDark() {
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    toggle.classList.toggle('on', !isDark);
+    localStorage.setItem('theme', isDark ? 'light' : 'dark');
+  }
+
+  // Persist theme
+  const saved = localStorage.getItem('theme');
+  if (saved === 'dark') {
+    html.setAttribute('data-theme', 'dark');
+    toggle.classList.add('on');
+  }
+
+  // ── MOBILE MENU ──
+  function toggleMobile() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMobile() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // ── SCROLL ANIMATIONS ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  // Stagger cards in grids
+  document.querySelectorAll('.subjects-grid, .batches-grid, .why-grid, .results-grid, .testi-grid').forEach(grid => {
+    grid.querySelectorAll('.fade-up').forEach((child, i) => {
+      child.style.transitionDelay = `${i * 0.08}s`;
+    });
+  });
+
+  document.querySelectorAll('.fade-up, .fade-left, .fade-right').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
